@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate Design · greenflags</title>
+<meta name="description" content="Corporate-Design-Handbuch von greenflags Energieberatung: Logo, Farben, Typografie, Texte, Komponenten und Vorlagen.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/brand/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brand/brand.css">
+<style>
+/* Handbuch-Layout – nutzt ausschließlich Tokens aus /brand/brand.css */
+.top{position:sticky;top:0;z-index:20;background:var(--gf-ink);color:var(--gf-white);border-bottom:1px solid rgba(255,255,255,.1)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-height:64px}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top nav a{padding:8px 12px;border-radius:var(--r-pill);font-size:var(--fs-small);font-weight:var(--fw-semibold);text-decoration:none;color:rgba(255,255,255,.72);white-space:nowrap}
+.top nav a:hover{background:rgba(255,255,255,.1);color:var(--gf-white)}
+@media (max-width:900px){.top nav{display:none}}
+.intro{padding:var(--sp-6) 0 var(--section-y)}
+.intro .display{margin:var(--sp-3) 0}
+.intro .lead{max-width:640px}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2);margin-top:var(--sp-5)}
+.toc a{padding:var(--sp-3);text-decoration:none;display:block}
+.toc b{display:block;font-size:var(--fs-label);letter-spacing:var(--ls-label);color:var(--accent)}
+.toc span{font-weight:var(--fw-bold)}
+@media (max-width:900px){.toc{grid-template-columns:1fr 1fr}}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3)}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2)}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--sp-2)}
+@media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}.grid-4,.grid-5{grid-template-columns:1fr 1fr}}
+.pad{padding:var(--sp-4)}
+.sub{font-size:var(--fs-label);font-weight:var(--fw-bold);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--fg-muted);margin:var(--sp-5) 0 var(--sp-2)}
+.card h3{margin-bottom:var(--sp-1)}
+.card p,.card li{font-size:var(--fs-small);color:var(--fg-muted)}
+.card ul{margin:var(--sp-1) 0 0;padding-left:18px;display:grid;gap:4px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em}
+.hover-lift:hover{transform:none;box-shadow:none}
+
+/* Logo */
+.logo-tile{aspect-ratio:16/10;border-radius:var(--r-lg);display:grid;place-items:center;border:1px solid var(--surface-line);background:var(--bg)}
+.logo-tile .brand{font-size:2rem;gap:14px}
+.logo-tile .brand svg{width:56px;height:56px}
+.logo-tile.solo svg{width:96px;height:96px}
+.cap{margin-top:var(--sp-1);font-size:var(--fs-small);color:var(--fg-muted)}
+.zone{position:relative;display:inline-flex;padding:28px;outline:1.5px dashed var(--accent);outline-offset:-1px;border-radius:var(--r-sm)}
+.zone svg{width:112px;height:112px}
+.zone::after{content:"x";position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:var(--fs-label);font-weight:var(--fw-bold);color:var(--accent)}
+.dont{position:relative}
+.dont .logo-tile{background:var(--gf-paper)}
+.dont::after{content:"✕";position:absolute;top:10px;right:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gf-error);color:var(--gf-white);font-size:var(--fs-small);font-weight:var(--fw-bold)}
+
+/* Farben */
+.swatch{overflow:hidden}
+.swatch .chipc{height:120px;background:var(--c)}
+.swatch .info{padding:var(--sp-2)}
+.swatch b{display:block}
+.swatch .mono{display:block;color:var(--fg-muted)}
+.swatch p{margin-top:var(--sp-1)}
+.ratio{display:flex;height:56px;border-radius:var(--r-md);overflow:hidden;margin-top:var(--sp-2)}
+.ratio div{display:grid;place-items:center;font-size:var(--fs-label);font-weight:var(--fw-bold)}
+.contrast{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
+.contrast td,.contrast th{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+.contrast th{font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--fg-muted)}
+.contrast .s{display:inline-block;padding:6px 12px;border-radius:var(--r-sm);font-weight:var(--fw-bold)}
+.ok{color:var(--gf-petrol);font-weight:var(--fw-bold)}
+
+/* Typo */
+.scale{width:100%;border-collapse:collapse}
+.scale td{padding:var(--sp-2) 14px var(--sp-2) 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.scale td:first-child{width:150px;font-size:var(--fs-small)}
+.scale td:first-child b{display:block}
+.scale td:first-child span{color:var(--fg-muted)}
+.scale td:last-child{width:220px;font-size:var(--fs-small);color:var(--fg-muted)}
+.scale .sample{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0;width:100%}
+@media (max-width:760px){.scale td:last-child{display:none}.scale td:first-child{width:110px}}
+.weights{display:flex;gap:var(--sp-4);flex-wrap:wrap;font-size:2.2rem}
+
+/* Texte */
+.anatomy{position:relative;padding:var(--sp-4)}
+.anatomy .sec-head{margin:0}
+.anno{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2);margin-top:var(--sp-3)}
+.anno div{border-top:3px solid var(--accent);padding-top:var(--sp-1);font-size:var(--fs-small);color:var(--fg-muted)}
+.anno b{display:block;color:var(--fg)}
+@media (max-width:760px){.anno{grid-template-columns:1fr}}
+.rules{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
+.rules td,.rules th{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rules th{font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--fg-muted)}
+.rules td:first-child{font-weight:var(--fw-bold);white-space:nowrap}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.dodont .card{padding:var(--sp-3)}
+.dodont h4{margin:0 0 var(--sp-2);font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase}
+.dodont .do h4{color:var(--gf-petrol)}
+.dodont .no h4{color:var(--gf-error)}
+.dodont .no li{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--gf-error) 60%,transparent)}
+.dodont ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--sp-1)}
+.dodont li{font-weight:var(--fw-bold);color:var(--fg)}
+@media (max-width:760px){.dodont{grid-template-columns:1fr}}
+
+/* Komponenten */
+.demo{padding:var(--sp-4);border-radius:var(--r-lg);border:1px solid var(--surface-line)}
+.row-c{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.demo + .demo{margin-top:var(--sp-2)}
+.mini-card{padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-1)}
+.mini-card .num{font-size:var(--fs-label);font-weight:var(--fw-bold);letter-spacing:var(--ls-label);color:var(--accent)}
+.mini-card p{font-size:var(--fs-small);color:var(--fg-muted)}
+
+/* Flächen */
+.surface{border-radius:var(--r-lg);padding:var(--sp-4);border:1px solid var(--surface-line);min-height:260px;display:flex;flex-direction:column;gap:var(--sp-2)}
+.surface h3{font-size:var(--fs-h3)}
+.surface .mono{color:var(--fg-muted)}
+.rhythm{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:var(--sp-2)}
+.rhythm div{height:72px;border-radius:var(--r-sm);display:grid;place-items:end start;padding:8px;font-size:var(--fs-label);font-weight:var(--fw-bold);border:1px solid var(--gf-line)}
+@media (max-width:760px){.rhythm{grid-template-columns:repeat(4,1fr)}}
+
+/* Bilder */
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2)}
+.photos img{aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-md);width:100%}
+@media (max-width:760px){.photos{grid-template-columns:1fr 1fr}}
+
+/* Downloads */
+.dl{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3);text-decoration:none}
+.dl b{display:block}
+.dl span{font-size:var(--fs-small);color:var(--fg-muted)}
+.dl .icon-box{margin-left:auto}
+
+footer{background:var(--gf-ink-900);color:rgba(255,255,255,.72);padding:var(--sp-4) 0;font-size:var(--fs-label)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+footer a{color:var(--gf-white)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="sq" clipPathUnits="objectBoundingBox"><rect x="0" y="0" width="1" height="1" rx=".14"/></clipPath>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <g clip-path="url(#sq)">
+        <rect x="0" y="0" width="100" height="6" fill="#48aaa9"/>
+        <polygon points="0,10 0,46 92,46" fill="#357b79"/>
+        <polygon points="14,10 100,10 100,46" fill="#3f8f8b"/>
+        <polygon points="0,54 0,90 86,90" fill="#3f8f8b"/>
+        <polygon points="8,54 100,54 100,88" fill="#48aaa9"/>
+        <rect x="0" y="94" width="100" height="6" fill="#357b79"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a href="/" class="brand"><svg><use href="#logo"/></svg>greenflags</a>
+    <nav>
+      <a href="#logo-sec">Logo</a><a href="#farben">Farben</a><a href="#typografie">Typografie</a><a href="#texte">Texte</a><a href="#komponenten">Komponenten</a><a href="#flaechen">Flächen</a><a href="#bilder">Bilder</a><a href="#downloads">Downloads</a>
+    </nav>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="theme-dark intro">
+  <div class="wrap">
+    <span class="eyebrow">Corporate Design</span>
+    <h1 class="display">Ein Auftritt, eine <span class="accent">Sprache.</span></h1>
+    <p class="lead">Dieses Handbuch definiert, wie greenflags aussieht und spricht – auf der Website, in Angeboten, auf Social Media und in Präsentationen. Alle Werte stammen aus einer Quelle: <code>/brand/brand.css</code>.</p>
+    <div class="toc">
+      <a class="card" href="#logo-sec"><b>01</b><span>Logo</span></a>
+      <a class="card" href="#farben"><b>02</b><span>Farben</span></a>
+      <a class="card" href="#typografie"><b>03</b><span>Typografie</span></a>
+      <a class="card" href="#texte"><b>04</b><span>Texte</span></a>
+      <a class="card" href="#komponenten"><b>05</b><span>Komponenten</span></a>
+      <a class="card" href="#flaechen"><b>06</b><span>Flächen</span></a>
+      <a class="card" href="#bilder"><b>07</b><span>Bilder</span></a>
+      <a class="card" href="#downloads"><b>08</b><span>Downloads</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 LOGO -->
+<section class="section theme-white" id="logo-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">01 · Logo</span><h2>Bildmarke und <span class="accent">Wortmarke.</span></h2></div>
+      <p class="lead">Die Bildmarke steht für sich oder links neben der Wortmarke »greenflags« – immer in Kleinbuchstaben, Montserrat Bold.</p>
+    </div>
+    <div class="grid-3">
+      <div><div class="logo-tile theme-white"><span class="brand"><svg><use href="#logo"/></svg>greenflags</span></div><p class="cap">Standard auf Weiß und Paper – Wortmarke in Ink</p></div>
+      <div><div class="logo-tile theme-dark"><span class="brand"><svg><use href="#logo"/></svg>greenflags</span></div><p class="cap">Negativ auf Ink – Wortmarke in Weiß</p></div>
+      <div><div class="logo-tile solo theme-light"><svg><use href="#logo"/></svg></div><p class="cap">Bildmarke solo – Favicon, Avatar, Stempel</p></div>
+    </div>
+    <h3 class="sub">Schutzzone &amp; Größe</h3>
+    <div class="grid-2">
+      <div class="card pad hover-lift">
+        <div class="zone"><svg><use href="#logo"/></svg></div>
+        <h3 style="margin-top:var(--sp-3)">Schutzzone</h3>
+        <p>Rundum frei: ¼ der Bildmarken-Höhe (x). In diesem Raum stehen keine Texte, Kanten oder andere Logos.</p>
+      </div>
+      <div class="card pad hover-lift">
+        <h3>Mindestgrößen</h3>
+        <ul>
+          <li>Bildmarke digital: 24 px, Druck: 8 mm</li>
+          <li>Horizontales Logo digital: 120 px Breite, Druck: 35 mm</li>
+          <li>Claim »…grüner wird's nicht!« nur zusammen mit dem Logo, nie als Überschrift</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="sub">Nicht erlaubt</h3>
+    <div class="grid-4">
+      <div class="dont"><div class="logo-tile"><span class="brand" style="transform:scaleX(1.5)"><svg><use href="#logo"/></svg></span></div><p class="cap">Verzerren</p></div>
+      <div class="dont"><div class="logo-tile"><span class="brand" style="filter:hue-rotate(160deg)"><svg><use href="#logo"/></svg></span></div><p class="cap">Umfärben</p></div>
+      <div class="dont"><div class="logo-tile"><span class="brand" style="filter:drop-shadow(6px 6px 4px rgba(0,0,0,.6))"><svg><use href="#logo"/></svg></span></div><p class="cap">Effekte, Schatten</p></div>
+      <div class="dont"><div class="logo-tile"><span class="brand" style="font-size:1.4rem">GreenFlags</span></div><p class="cap">Andere Schreibweise</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 FARBEN -->
+<section class="section theme-light" id="farben">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">02 · Farben</span><h2>Fünf Farben, klare <span class="accent">Rollen.</span></h2></div>
+      <p class="lead">Petrol und Ink tragen die Marke, Mint ist der Akzent auf Dunkel, Lime ist ausschließlich das Signal für Handlungen.</p>
+    </div>
+    <div class="grid-5">
+      <div class="card swatch hover-lift" style="--c:#127194"><div class="chipc"></div><div class="info"><b>Petrol</b><span class="mono">#127194 · 18 113 148</span><span class="mono">--gf-petrol</span><p>Primärfarbe. Akzent auf hellem Grund.</p></div></div>
+      <div class="card swatch hover-lift" style="--c:#0a2530"><div class="chipc"></div><div class="info"><b>Ink</b><span class="mono">#0a2530 · 10 37 48</span><span class="mono">--gf-ink</span><p>Dunkle Flächen, Überschriften.</p></div></div>
+      <div class="card swatch hover-lift" style="--c:#7fd6c4"><div class="chipc"></div><div class="info"><b>Mint</b><span class="mono">#7fd6c4 · 127 214 196</span><span class="mono">--gf-mint</span><p>Akzent auf dunklem Grund.</p></div></div>
+      <div class="card swatch hover-lift" style="--c:#c6f36b"><div class="chipc"></div><div class="info"><b>Lime</b><span class="mono">#c6f36b · 198 243 107</span><span class="mono">--gf-lime</span><p>Nur Call-to-Action &amp; Labels.</p></div></div>
+      <div class="card swatch hover-lift" style="--c:#f4f8f6"><div class="chipc" style="border-bottom:1px solid var(--line)"></div><div class="info"><b>Paper</b><span class="mono">#f4f8f6 · 244 248 246</span><span class="mono">--gf-paper</span><p>Helle Wechselfläche zu Weiß.</p></div></div>
+    </div>
+    <h3 class="sub">Logo- und Textfarben</h3>
+    <div class="grid-5">
+      <div class="card swatch hover-lift" style="--c:#357b79"><div class="chipc" style="height:64px"></div><div class="info"><b>Teal 1</b><span class="mono">#357b79</span><p>Nur Bildmarke</p></div></div>
+      <div class="card swatch hover-lift" style="--c:#3f8f8b"><div class="chipc" style="height:64px"></div><div class="info"><b>Teal 2</b><span class="mono">#3f8f8b</span><p>Nur Bildmarke</p></div></div>
+      <div class="card swatch hover-lift" style="--c:#48aaa9"><div class="chipc" style="height:64px"></div><div class="info"><b>Teal 3</b><span class="mono">#48aaa9</span><p>Nur Bildmarke</p></div></div>
+      <div class="card swatch hover-lift" style="--c:#10262e"><div class="chipc" style="height:64px"></div><div class="info"><b>Text</b><span class="mono">#10262e</span><p>Fließtext hell</p></div></div>
+      <div class="card swatch hover-lift" style="--c:#4e666d"><div class="chipc" style="height:64px"></div><div class="info"><b>Muted</b><span class="mono">#4e666d</span><p>Sekundärtext hell</p></div></div>
+    </div>
+    <h3 class="sub">Mengenverhältnis</h3>
+    <div class="ratio">
+      <div style="flex:55;background:var(--gf-white);color:var(--gf-text)">Weiß / Paper 55 %</div>
+      <div style="flex:28;background:var(--gf-ink);color:var(--gf-white)">Ink 28 %</div>
+      <div style="flex:10;background:var(--gf-petrol);color:var(--gf-white)">Petrol 10 %</div>
+      <div style="flex:4;background:var(--gf-mint);color:var(--gf-ink)">4 %</div>
+      <div style="flex:3;background:var(--gf-lime);color:var(--gf-ink)">3 %</div>
+    </div>
+    <h3 class="sub">Erlaubte Kombinationen (WCAG)</h3>
+    <div class="card pad hover-lift" style="overflow-x:auto">
+      <table class="contrast">
+        <tr><th>Beispiel</th><th>Kombination</th><th>Kontrast</th><th>Einsatz</th></tr>
+        <tr><td><span class="s" style="background:#fff;color:#10262e;border:1px solid var(--line)">Aa</span></td><td>Text auf Weiß</td><td class="ok">15,7 : 1</td><td>Fließtext</td></tr>
+        <tr><td><span class="s" style="background:#fff;color:#127194;border:1px solid var(--line)">Aa</span></td><td>Petrol auf Weiß</td><td class="ok">5,5 : 1</td><td>Akzentwort, Links</td></tr>
+        <tr><td><span class="s" style="background:#fff;color:#4e666d;border:1px solid var(--line)">Aa</span></td><td>Muted auf Weiß</td><td class="ok">6,1 : 1</td><td>Lead, Kartentext</td></tr>
+        <tr><td><span class="s" style="background:#0a2530;color:#fff">Aa</span></td><td>Weiß auf Ink</td><td class="ok">15,9 : 1</td><td>Text auf Dunkel</td></tr>
+        <tr><td><span class="s" style="background:#0a2530;color:#7fd6c4">Aa</span></td><td>Mint auf Ink</td><td class="ok">9,3 : 1</td><td>Akzentwort auf Dunkel</td></tr>
+        <tr><td><span class="s" style="background:#c6f36b;color:#0a2530">Aa</span></td><td>Ink auf Lime</td><td class="ok">12,4 : 1</td><td>Button, Label</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TYPOGRAFIE -->
+<section class="section theme-white" id="typografie">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">03 · Typografie</span><h2>Eine Schrift, sieben <span class="accent">Größen.</span></h2></div>
+      <p class="lead">Montserrat in drei Schnitten, immer aufrecht – nie kursiv, nie Schreibschrift. Andere Größen als diese sieben gibt es nicht.</p>
+    </div>
+    <div class="weights card pad hover-lift">
+      <span style="font-weight:400">Aa Regular 400</span><span style="font-weight:600">Aa Semibold 600</span><span style="font-weight:800">Aa Bold 800</span>
+    </div>
+    <h3 class="sub">Größenskala</h3>
+    <table class="scale">
+      <tr><td><b>Display</b><span class="mono">--fs-display</span></td><td class="sample"><span class="display">Beste Immobilie.</span></td><td>44–84 px · Bold · nur Hero-H1, einmal pro Medium</td></tr>
+      <tr><td><b>H2</b><span class="mono">--fs-h2</span></td><td class="sample"><span class="h2">Alles aus einer <span class="accent">Hand.</span></span></td><td>36–56 px · Bold · Sektions-Überschrift</td></tr>
+      <tr><td><b>Title</b><span class="mono">--fs-title</span></td><td class="sample"><span class="title">Andreas Pospiech</span></td><td>24–30 px · Bold · Personen, Kennzahlen</td></tr>
+      <tr><td><b>H3</b><span class="mono">--fs-h3</span></td><td class="sample"><span class="h3">Sanierungsfahrplan</span></td><td>20 px · Bold · Karten-Titel</td></tr>
+      <tr><td><b>Lead</b><span class="mono">--fs-lead</span></td><td class="sample"><span class="lead">Wir übernehmen Antragsstellung und Kommunikation.</span></td><td>17–19 px · Regular · Einleitung unter H2</td></tr>
+      <tr><td><b>Body / Small</b><span class="mono">--fs-body · --fs-small</span></td><td class="sample">Fließtext 16 px · <span class="small">Kartentext 14 px</span></td><td>Regular, Zeilenhöhe 1,6</td></tr>
+      <tr><td><b>Label</b><span class="mono">--fs-label</span></td><td class="sample"><span class="eyebrow">Leistungen</span></td><td>12 px · Bold · Versalien, Sperrung 0,16 em</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 04 TEXTE -->
+<section class="section theme-light" id="texte">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">04 · Texte</span><h2>Die Überschriften-<span class="accent">Formel.</span></h2></div>
+      <p class="lead">Jeder Abschnitt beginnt gleich: Eyebrow, Überschrift, Lead. So wirken Website, Flyer und Posts wie aus einem Guss.</p>
+    </div>
+    <div class="card anatomy theme-white hover-lift">
+      <div class="sec-head">
+        <div><span class="eyebrow">Förderung</span><h2>Ihr Weg zur <span class="accent">Förderung.</span></h2></div>
+        <p class="lead">Wir übernehmen Antragsstellung und Kommunikation mit Behörden und Fördergebern. Sie konzentrieren sich auf Ihr Vorhaben.</p>
+      </div>
+      <div class="anno">
+        <div><b>① Eyebrow</b>1 Wort, identisch mit dem Menüpunkt. Versalien, Akzentfarbe.</div>
+        <div><b>② Überschrift</b>Max. 4 Wörter, endet mit Punkt. Letztes Wort in Akzentfarbe.</div>
+        <div><b>③ Lead</b>Max. 2 Sätze, max. 160 Zeichen. Nutzen statt Feature.</div>
+      </div>
+    </div>
+    <h3 class="sub">Regeln</h3>
+    <div class="card pad hover-lift" style="overflow-x:auto">
+      <table class="rules">
+        <tr><th>Element</th><th>Regel</th><th>Beispiel</th></tr>
+        <tr><td>Eyebrow</td><td>1 Wort = Menüpunkt</td><td>Leistungen · Förderung · Team</td></tr>
+        <tr><td>H2</td><td>2–4 Wörter, Punkt, Akzent auf letztem Wort</td><td>Projekte aus der <span class="accent">Praxis.</span></td></tr>
+        <tr><td>Lead</td><td>≤ 2 Sätze, ≤ 160 Zeichen, Sie-Form</td><td>Das Erstgespräch ist unentgeltlich und unverbindlich.</td></tr>
+        <tr><td>H3</td><td>1–3 Wörter, »Maßnahme + Objekt«, kein Punkt</td><td>Umwidmung Speicherhaus</td></tr>
+        <tr><td>Kartentext</td><td>1–2 Sätze, ≤ 160 Zeichen</td><td>Neubau eines Wohngebäudes mit 8 Wohneinheiten.</td></tr>
+        <tr><td>Label / Chip</td><td>1–2 Wörter, Fachbegriff oder Kategorie</td><td>Denkmal · KfW-Nachweis</td></tr>
+        <tr><td>Button</td><td>Verb + Objekt, max. 3 Wörter, Pfeil →</td><td>Unverbindlich anfragen →</td></tr>
+      </table>
+    </div>
+    <h3 class="sub">Markenname &amp; Tonalität</h3>
+    <div class="dodont">
+      <div class="card do hover-lift"><h4>So</h4><ul><li>Alles aus einer Hand.</li><li>Ihr Weg zur Förderung.</li><li>»greenflags« als Firmenname, kleingeschrieben</li><li>Sie-Form, aktiv, sachlich, kurze Sätze</li></ul></div>
+      <div class="card no hover-lift"><h4>Nicht so</h4><ul><li>Alles für Ihre grüne Flagge.</li><li>Projekte, die grün flaggen.</li><li>GreenFlags / Green Flags</li><li>Ausrufezeichen und Superlative in Überschriften</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 KOMPONENTEN -->
+<section class="section theme-white" id="komponenten">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">05 · Komponenten</span><h2>Bausteine für jedes <span class="accent">Medium.</span></h2></div>
+      <p class="lead">Buttons, Labels, Chips und Karten passen sich der Fläche automatisch an – die Klassen sind in brand.css definiert.</p>
+    </div>
+    <div class="demo theme-white"><div class="row-c"><a class="btn btn-primary" href="#">Unverbindlich anfragen <span class="arr">→</span></a><a class="btn btn-secondary" href="#">Leistungen ansehen</a><a class="btn btn-dark" href="#">Anfrage senden <span class="arr">→</span></a><span class="label">Denkmal</span><span class="chip">KfW-Nachweis</span><span class="chip chip-accent">Förderprogramm</span></div></div>
+    <div class="demo theme-dark"><div class="row-c"><a class="btn btn-primary" href="#">Unverbindlich anfragen <span class="arr">→</span></a><a class="btn btn-secondary" href="#">Leistungen ansehen</a><span class="label">Neubau</span><span class="chip">Heizlast</span><span class="chip chip-accent">Förderprogramm</span></div></div>
+    <h3 class="sub">Karten</h3>
+    <div class="grid-3">
+      <div class="card mini-card"><span class="num">01 · KARTE HELL</span><h3>Sanierungsfahrplan</h3><p>Titel 1–3 Wörter, Text 1–2 Sätze, Radius 24 px, 1 px Kontur.</p></div>
+      <div class="theme-dark demo" style="padding:0;border:0;background:transparent"><div class="card mini-card" style="background:var(--gf-ink)"><span class="num">02 · KARTE DUNKEL</span><h3 style="color:var(--gf-white)">Förderbegleitung</h3><p>Gleiche Maße, Akzent wechselt automatisch auf Mint.</p></div></div>
+      <div class="card mini-card"><span class="num">03 · CHECKLISTE</span><ul class="check-list"><li>Zertifiziert durch die dena</li><li>KfW &amp; BAFA</li><li>Denkmal &amp; Bausubstanz</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 FLÄCHEN -->
+<section class="section theme-light" id="flaechen">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">06 · Flächen</span><h2>Drei Flächen, ein <span class="accent">Rhythmus.</span></h2></div>
+      <p class="lead">Jede Sektion liegt auf einer von drei Flächen. Die Akzentfarbe ergibt sich aus der Fläche – nie frei gewählt.</p>
+    </div>
+    <div class="grid-3">
+      <div class="surface theme-white"><span class="eyebrow">White</span><h3>Akzent <span class="accent">Petrol.</span></h3><p class="lead">Standardfläche für Inhalte.</p><span class="mono">.theme-white</span></div>
+      <div class="surface theme-light"><span class="eyebrow">Paper</span><h3>Akzent <span class="accent">Petrol.</span></h3><p class="lead">Wechselfläche zu Weiß.</p><span class="mono">.theme-light</span></div>
+      <div class="surface theme-dark"><span class="eyebrow">Ink</span><h3>Akzent <span class="accent">Mint.</span></h3><p class="lead">Hero, Leistungen, Kontakt.</p><span class="mono">.theme-dark</span></div>
+    </div>
+    <h3 class="sub">Seitenrhythmus der Website</h3>
+    <div class="rhythm">
+      <div style="background:var(--gf-ink);color:var(--gf-white)">Hero</div>
+      <div style="background:var(--gf-white)">Beratung</div>
+      <div style="background:var(--gf-ink);color:var(--gf-white)">Leistungen</div>
+      <div style="background:var(--gf-paper)">Förderung</div>
+      <div style="background:var(--gf-white)">Referenzen</div>
+      <div style="background:var(--gf-paper)">Team</div>
+      <div style="background:var(--gf-ink);color:var(--gf-white)">Kontakt</div>
+      <div style="background:var(--gf-ink-900);color:var(--gf-white)">Footer</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 BILDER -->
+<section class="section theme-white" id="bilder">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">07 · Bilder</span><h2>Echte Gebäude, echte <span class="accent">Projekte.</span></h2></div>
+      <p class="lead">Wir zeigen ausschließlich eigene Projektfotos und echte Porträts – keine Stockbilder, keine Filter.</p>
+    </div>
+    <div class="photos">
+      <img src="/assets/projekte/stift-bad-urach.webp" alt="Stift Bad Urach" loading="lazy">
+      <img src="/assets/projekte/speicherhaus-1.webp" alt="Speicherhaus Niederstotzingen" loading="lazy">
+      <img src="/assets/projekte/fernwaerme-west.webp" alt="Mehrfamilienhaus Stuttgart-West" loading="lazy">
+      <img src="/assets/projekte/grossenbrode-1.webp" alt="Mehrzweckgebäude Großenbrode" loading="lazy">
+    </div>
+    <div class="grid-3" style="margin-top:var(--sp-3)">
+      <div class="card pad hover-lift"><h3>Format</h3><p>Querformat 4 : 3, Radius 16–24 px. Porträts kreisrund mit Verlaufsring Petrol → Teal → Lime.</p></div>
+      <div class="card pad hover-lift"><h3>Motiv</h3><p>Das Gebäude steht im Mittelpunkt: Fassade, Dach, Detail. Tageslicht, gerade Linien.</p></div>
+      <div class="card pad hover-lift"><h3>Label</h3><p>Kategorie als Lime-Label oben links, z. B. »Denkmal« oder »Neubau«.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 DOWNLOADS -->
+<section class="section theme-dark" id="downloads">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">08 · Downloads</span><h2>Vorlagen für alle <span class="accent">Kanäle.</span></h2></div>
+      <p class="lead">Neue Materialien binden brand.css ein oder übernehmen die Werte aus tokens.json – so bleibt alles einheitlich.</p>
+    </div>
+    <div class="grid-3">
+      <a class="card dl" href="/brand/brand.css" download><div><b>brand.css</b><span>Tokens &amp; Komponenten für Web</span></div><span class="icon-box">↓</span></a>
+      <a class="card dl" href="/brand/tokens.json" download><div><b>tokens.json</b><span>Werte für Figma, Canva, Office</span></div><span class="icon-box">↓</span></a>
+      <a class="card dl" href="/brand/logo-mark.svg" download><div><b>logo-mark.svg</b><span>Bildmarke, Favicon</span></div><span class="icon-box">↓</span></a>
+      <a class="card dl" href="/brand/logo-horizontal-light.svg" download><div><b>logo-horizontal-light.svg</b><span>Logo für helle Flächen</span></div><span class="icon-box">↓</span></a>
+      <a class="card dl" href="/brand/logo-horizontal-dark.svg" download><div><b>logo-horizontal-dark.svg</b><span>Logo für dunkle Flächen</span></div><span class="icon-box">↓</span></a>
+      <a class="card dl" href="https://fonts.google.com/specimen/Montserrat" target="_blank" rel="noopener"><div><b>Montserrat</b><span>Google Fonts, kostenlos</span></div><span class="icon-box">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr">2026</span> greenflags Energieberatung · Corporate Design</span><a href="/">Zur Website</a></div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
