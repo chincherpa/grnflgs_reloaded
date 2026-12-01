@@ -70,7 +70,7 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82
 .ok{color:var(--gf-petrol);font-weight:var(--fw-bold)}
 
 /* Typo */
-.scale{width:100%;border-collapse:collapse}
+.scale{width:100%;border-collapse:collapse;table-layout:fixed}
 .scale td{padding:var(--sp-2) 14px var(--sp-2) 0;border-bottom:1px solid var(--line);vertical-align:baseline}
 .scale td:first-child{width:150px;font-size:var(--fs-small)}
 .scale td:first-child b{display:block}
@@ -115,7 +115,8 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82
 .surface .mono{color:var(--fg-muted)}
 .rhythm{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:var(--sp-2)}
 .rhythm div{height:72px;border-radius:var(--r-sm);display:grid;place-items:end start;padding:8px;font-size:var(--fs-label);font-weight:var(--fw-bold);border:1px solid var(--gf-line)}
-@media (max-width:760px){.rhythm{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:760px){.rhythm{grid-template-columns:repeat(4,minmax(0,1fr))}.rhythm div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;padding-top:48px}}
+@media (max-width:420px){.rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Bilder */
 .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2)}
@@ -274,7 +275,7 @@ footer a{color:var(--gf-white)}
     </div>
     <h3 class="sub">Größenskala</h3>
     <table class="scale">
-      <tr><td><b>Display</b><span class="mono">--fs-display</span></td><td class="sample"><span class="display">Beste Immobilie</span></td><td>44–84 px · Bold · nur Hero-H1, einmal pro Medium</td></tr>
+      <tr><td><b>Display</b><span class="mono">--fs-display</span></td><td class="sample"><span class="display">Beste Immobilie</span></td><td>32–84 px · Bold · nur Hero-H1, einmal pro Medium</td></tr>
       <tr><td><b>H2</b><span class="mono">--fs-h2</span></td><td class="sample"><span class="h2">Alles aus einer Hand</span></td><td>36–56 px · Bold · Sektions-Überschrift</td></tr>
       <tr><td><b>Title</b><span class="mono">--fs-title</span></td><td class="sample"><span class="title">Andreas Pospiech</span></td><td>24–30 px · Bold · Personen, Kennzahlen</td></tr>
       <tr><td><b>H3</b><span class="mono">--fs-h3</span></td><td class="sample"><span class="h3">Sanierungsfahrplan</span></td><td>20 px · Bold · Karten-Titel</td></tr>

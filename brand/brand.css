@@ -34,7 +34,7 @@
   --fw-bold:800;
 
   /* Schriftgrößen-Skala (7 Stufen) */
-  --fs-display:clamp(2.75rem,6vw,5.25rem);   /* nur Hero-H1 */
+  --fs-display:clamp(2rem,8.4vw,5.25rem);     /* nur Hero-H1 */
   --fs-h2:clamp(2.25rem,4.4vw,3.5rem);       /* Sektions-Überschrift */
   --fs-title:clamp(1.5rem,2.2vw,1.875rem);   /* Personen, Kennzahlen */
   --fs-h3:1.25rem;                           /* Karten-Titel */
@@ -98,7 +98,7 @@ h1,h2,h3,h4,p{margin:0}
 .text-muted{color:var(--fg-muted)}
 .small{font-size:var(--fs-small)}
 .accent{color:var(--accent)}   /* nur Eyebrows, Nummern, Links – nie in Überschriften */
-h1,h2,h3,.display,.h2,.title,.h3{color:inherit}
+h1,h2,h3,.display,.h2,.title,.h3{color:inherit;overflow-wrap:break-word;hyphens:auto}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-label);font-weight:var(--fw-bold);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--accent)}
 .eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
 

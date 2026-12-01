@@ -4,7 +4,8 @@ Onepage von greenflags Energieberatung – statisches HTML/CSS/JS ohne Build-Sch
 
 | Pfad | Inhalt |
 |---|---|
-| `index.html` | Website |
+| `index.html` | Website, ausführliche Variante |
+| `kompakt.html` | Schlanke Variante (~170 Wörter, eine Bildschirmlänge pro Thema), erreichbar unter `/kompakt` |
 | `ci.html` | Corporate-Design-Handbuch (Logo, Farben, Typografie, Texte, Komponenten) |
 | `brand/brand.css` | **Einzige Quelle** für Farben, Schriftgrößen, Abstände und Basis-Komponenten |
 | `brand/tokens.json` | Dieselben Werte maschinenlesbar (Figma, Canva, Office, weitere Tools) |
