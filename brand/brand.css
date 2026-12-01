@@ -97,15 +97,15 @@ h1,h2,h3,h4,p{margin:0}
 .lead{font-size:var(--fs-lead);line-height:var(--lh-body);color:var(--fg-muted)}
 .text-muted{color:var(--fg-muted)}
 .small{font-size:var(--fs-small)}
-.accent{color:var(--accent)}
+.accent{color:var(--accent)}   /* nur Eyebrows, Nummern, Links – nie in Überschriften */
+h1,h2,h3,.display,.h2,.title,.h3{color:inherit}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-label);font-weight:var(--fw-bold);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--accent)}
 .eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
 
-/* Sektionskopf: Eyebrow + H2 links, Lead rechts */
-.sec-head{display:grid;grid-template-columns:1fr minmax(0,440px);gap:var(--sp-3) var(--sp-6);align-items:end;margin-bottom:var(--sp-5)}
+/* Sektionskopf: Eyebrow, H2 (volle Breite, einzeilig ab Desktop), Lead darunter */
+.sec-head{margin-bottom:var(--sp-5)}
 .sec-head h2{margin-top:var(--sp-2)}
-.sec-head h2 .accent{display:block}   /* Akzentwort immer eigene Zeile → jede H2 zweizeilig */
-@media (max-width:900px){.sec-head{grid-template-columns:1fr}}
+.sec-head .lead{margin-top:var(--sp-2);max-width:620px}
 
 /* ---------- 5. KOMPONENTEN ---------- */
 /* Buttons */

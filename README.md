@@ -14,7 +14,7 @@ Onepage von greenflags Energieberatung – statisches HTML/CSS/JS ohne Build-Sch
 ## Regeln in Kürze
 - Schrift: nur Montserrat, aufrecht, Schnitte 400/600/800, 7 Größen (`--fs-*`).
 - Farben: Petrol, Ink, Mint, Lime, Paper + Neutrale. Lime nur für CTA/Labels.
-- Sektionskopf: Eyebrow (= Menüpunkt) · H2 max. 4 Wörter, Punkt, Akzent aufs letzte Wort · Lead ≤ 160 Zeichen.
+- Sektionskopf: Eyebrow (= Menüpunkt) · H2 max. 4 Wörter, ohne Punkt, einfarbig · Lead ≤ 160 Zeichen.
 - »greenflags« nur als Firmenname/Logo, keine Wortspiele in Überschriften.
 
 Lokal ansehen: `python3 -m http.server` → http://localhost:8000
