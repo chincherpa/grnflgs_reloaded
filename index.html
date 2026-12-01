@@ -206,6 +206,65 @@ details.more[open] summary::after{transform:rotate(45deg)}
 details.more ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:.92rem;display:grid;gap:6px}
 @media (max-width:900px){.about-grid{grid-template-columns:1fr}.portrait{max-width:300px;margin:0 auto}}
 
+/* ---------- REFERENZEN ---------- */
+.refs{padding:clamp(90px,12vw,150px) 0;background:#fff}
+.refs h2 .serif{color:var(--brand)}
+.refs .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.refs .head p{max-width:420px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.filters button{font:inherit;font-size:.86rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--text);cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:var(--brand);color:var(--brand)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters button span{opacity:.55;font-weight:500;margin-left:4px}
+.ref-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:22px}
+.ref{display:flex;flex-direction:column;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line);overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s,opacity .35s}
+.ref:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(10,37,48,.45)}
+.ref.hide{display:none}
+.ref .media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--paper-2);cursor:zoom-in;border:0;padding:0;display:block;width:100%}
+.ref .media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),opacity .4s}
+.ref:hover .media img{transform:scale(1.05)}
+.ref .media .count{position:absolute;right:12px;bottom:12px;padding:5px 10px;border-radius:999px;background:rgba(10,37,48,.72);color:#fff;font-size:.72rem;font-weight:700;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ref .media .kind{position:absolute;left:12px;top:12px;padding:6px 11px;border-radius:999px;background:var(--lime);color:var(--ink);font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ref .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ref .loc{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);display:flex;align-items:center;gap:6px}
+.ref .loc svg{width:14px;height:14px}
+.ref h3{font-size:1.18rem}
+.ref p{color:var(--muted);font-size:.92rem}
+.ref .svc{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.ref .svc span{font-size:.74rem;font-weight:600;padding:5px 10px;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--text)}
+.ref .fund{font-size:.82rem;color:var(--text)}
+.ref .fund b{color:var(--brand)}
+.ref.wide{grid-column:span 2;flex-direction:row}
+.ref.wide .media{aspect-ratio:auto;flex:1.15;min-height:340px}
+.ref.wide .body{flex:1;padding:30px}
+.ref.wide h3{font-size:1.5rem}
+@media (max-width:1000px){.ref-grid{grid-template-columns:1fr 1fr}.ref.wide{grid-column:1/-1}}
+@media (max-width:640px){.ref-grid{grid-template-columns:1fr}.ref.wide{flex-direction:column}.ref.wide .media{aspect-ratio:4/3;min-height:0}.ref.wide .body{padding:22px}}
+.lb{max-width:min(1100px,calc(100% - 32px));width:auto;background:transparent;overflow:visible;max-height:none}
+.lb::backdrop{background:rgba(6,26,34,.92)}
+.lb figure{margin:0;position:relative}
+.lb img{max-height:80vh;max-width:100%;width:auto;margin:0 auto;border-radius:14px}
+.lb figcaption{color:#fff;text-align:center;margin-top:14px;font-weight:600}
+.lb figcaption small{display:block;color:rgba(255,255,255,.6);font-weight:400}
+.lb .nav-btn,.lb .x{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s}
+.lb .nav-btn:hover,.lb .x:hover{background:rgba(255,255,255,.28)}
+.lb .prev{left:-8px;top:40%}.lb .next{right:-8px;top:40%}
+.lb .x{right:-8px;top:-60px}
+@media (max-width:640px){.lb .prev{left:4px}.lb .next{right:4px}.lb .x{right:4px}}
+
+/* ---------- TEAM 2 ---------- */
+.member{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,7vw,100px);align-items:center;margin-top:clamp(70px,9vw,120px);padding-top:clamp(70px,9vw,120px);border-top:1px solid var(--line)}
+.member .portrait{justify-self:center}
+.member .portrait .blob{background:conic-gradient(from 20deg,var(--lime),var(--teal-2),var(--brand),var(--lime));animation-delay:-7s}
+.member .portrait>img{border-color:var(--paper-2)}
+.member h2{font-size:clamp(2.2rem,4.6vw,3.4rem)}
+.mail-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:600;color:var(--brand);text-decoration:none;border-bottom:1.5px solid rgba(18,113,148,.3);padding-bottom:2px;transition:border-color .2s}
+.mail-link:hover{border-color:var(--brand)}
+.focus-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.focus-tags span{padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:.92rem}
+.focus-tags span:nth-child(2){background:var(--brand)}
+@media (max-width:900px){.member{grid-template-columns:1fr}.member .portrait{order:-1;max-width:300px}}
+
 /* ---------- CONTACT ---------- */
 .contact{background:var(--ink);color:#fff;padding:clamp(90px,12vw,150px) 0;overflow:hidden;isolation:isolate}
 .contact .glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(18,113,148,.7),transparent 65%);filter:blur(60px);top:-200px;right:-200px;z-index:-1}
@@ -304,7 +363,8 @@ dialog .close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40
       <li><a href="#beratung">Beratung</a></li>
       <li><a href="#leistungen">Leistungen</a></li>
       <li><a href="#foerderung">Förderung</a></li>
-      <li><a href="#qualifikation">Qualifikation</a></li>
+      <li><a href="#referenzen">Referenzen</a></li>
+      <li><a href="#team">Team</a></li>
       <li><a href="#anfrage">Kontakt</a></li>
     </ul>
     <a href="#anfrage" class="btn btn-lime">Erstgespräch <span class="arr">→</span></a>
@@ -450,8 +510,66 @@ dialog .close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40
   </div>
 </section>
 
+<!-- REFERENZEN -->
+<section class="refs" id="referenzen">
+  <div class="wrap">
+    <div class="head">
+      <div class="reveal">
+        <span class="eyebrow">Referenzen</span>
+        <h2 style="margin-top:18px">Projekte, die <span class="serif">grün flaggen.</span></h2>
+      </div>
+      <p class="reveal d1">Ein Auszug aus abgeschlossenen und aktiven Projekten – vom Baudenkmal bis zum Neubau.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Projekte filtern">
+      <button type="button" data-f="all" aria-pressed="true">Alle<span>9</span></button>
+      <button type="button" data-f="foerderung" aria-pressed="false">Sanierung &amp; Förderung<span>4</span></button>
+      <button type="button" data-f="denkmal" aria-pressed="false">Denkmal<span>2</span></button>
+      <button type="button" data-f="neubau" aria-pressed="false">Neubau<span>3</span></button>
+      <button type="button" data-f="ausweis" aria-pressed="false">Energieausweise<span>3</span></button>
+    </div>
+    <div class="ref-grid" id="refgrid">
+      <article class="ref wide reveal" data-cat="foerderung denkmal">
+        <button class="media" type="button" data-imgs="assets/projekte/fernwaerme-west.webp|Mehrfamilienhaus im Stuttgarter Westen" aria-label="Bilder ansehen: Anschluss an das Fernwärmenetz"><img src="assets/projekte/fernwaerme-west.webp" alt="Mehrfamilienhaus im Stuttgarter Westen" loading="lazy"><span class="kind">Denkmal</span></button>
+        <div class="body"><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Stuttgart-West</span><h3>Anschluss an das Fernwärmenetz</h3><p>Das denkmalgeschützte Gebäude im Stuttgarter Westen mit 11 Wohneinheiten wird auf Fernwärme und Zentralheizung umgestellt.</p><p class="fund">Förderprogramm: <b>Heizungsförderung KfW</b></p><div class="svc"><span>Individueller Sanierungsfahrplan</span><span>Antragsstellung KfW</span><span>Kommunales Förderprogramm Stadt Stuttgart</span><span>Antragstellung Denkmalschutzbehörde</span></div></div>
+      </article>
+      <article class="ref reveal d1" data-cat="neubau">
+        <button class="media" type="button" data-imgs="assets/projekte/simmozheim.webp|Visualisierung Gesundheitszentrum Simmozheim" aria-label="Bilder ansehen: Neubau Gesundheitszentrum"><img src="assets/projekte/simmozheim.webp" alt="Visualisierung Gesundheitszentrum Simmozheim" loading="lazy"><span class="kind">Neubau</span></button>
+        <div class="body"><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Simmozheim</span><h3>Neubau Gesundheitszentrum</h3><p>Neubau eines Ärztehauses mit vier Wohneinheiten – Gesundheitszentrum Simmozheim.</p><div class="svc"><span>KfW-Nachweis</span><span>BzA</span><span>BnD</span></div></div>
+      </article>
+      <article class="ref reveal d2" data-cat="foerderung">
+        <button class="media" type="button" data-imgs="assets/projekte/stift-bad-urach.webp|Innenhof des Stifts Bad Urach von oben" aria-label="Bilder ansehen: Sanierung Stift Bad Urach"><img src="assets/projekte/stift-bad-urach.webp" alt="Innenhof des Stifts Bad Urach von oben" loading="lazy"><span class="kind">Sanierung</span></button>
+        <div class="body"><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Bad Urach</span><h3>Sanierung Stift Bad Urach</h3><p>Energetische Sanierung des Stifts Bad Urach.</p><div class="svc"><span>Technischer Projektnachweis (TPN) für Bundesfördermittel</span></div></div>
+      </article>
+      <article class="ref reveal" data-cat="foerderung">
+        <button class="media" type="button" data-imgs="assets/projekte/heizung-mfh.webp|Mehrfamilienhaus mit Klinkerfassade" aria-label="Bilder ansehen: Heizungsanlage Mehrfamilienhaus"><img src="assets/projekte/heizung-mfh.webp" alt="Mehrfamilienhaus mit Klinkerfassade" loading="lazy"><span class="kind">Heizung</span></button>
+        <div class="body"><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Mehrfamilienhaus</span><h3>Heizungsanlage Mehrfamilienhaus</h3><p>Einbau eines Mikro-Blockheizkraftwerks sowie Luft-Wasser-Wärmepumpen, mit Umstellung des Gebäudes auf Zentralheizung.</p><div class="svc"><span>Heizlastberechnung</span><span>Antragsstellung KfW</span><span>Kommunale Förderprogramme</span></div></div>
+      </article>
+      <article class="ref reveal d1" data-cat="foerderung">
+        <button class="media" type="button" data-imgs="assets/projekte/sfp-mfh.webp|Mehrfamilienhaus mit gelber Fassade" aria-label="Bilder ansehen: Sanierungsfahrplan Mehrfamilienhaus"><img src="assets/projekte/sfp-mfh.webp" alt="Mehrfamilienhaus mit gelber Fassade" loading="lazy"><span class="kind">iSFP</span></button>
+        <div class="body"><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Mehrfamilienhaus</span><h3>Sanierungsfahrplan Mehrfamilienhaus</h3><p>Erstellung eines Sanierungsfahrplans.</p><p class="fund">Förderprogramm: <b>Energieberatung für Wohngebäude (EBW)</b></p><div class="svc"><span>Sanierungsfahrplan</span></div></div>
+      </article>
+      <article class="ref wide reveal d2" data-cat="neubau denkmal">
+        <button class="media" type="button" data-imgs="assets/projekte/speicherhaus-1.webp|Historisches Speicherhaus, Giebelseite;assets/projekte/speicherhaus-2.webp|Natursteinfassade des Speicherhauses;assets/projekte/speicherhaus-3.webp|Giebel des Speicherhauses" aria-label="Bilder ansehen: Umwidmung Speicherhaus"><img src="assets/projekte/speicherhaus-1.webp" alt="Historisches Speicherhaus, Giebelseite" loading="lazy"><span class="kind">Denkmal</span><span class="count">1 / 3</span></button>
+        <div class="body"><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Niederstotzingen</span><h3>Umwidmung Speicherhaus</h3><p>Umwidmung eines historischen Speicherhauses zu einem Wohngebäude.</p><div class="svc"><span>KfW-Nachweis</span><span>Denkmalschutzrechtliche Begleitung</span></div></div>
+      </article>
+      <article class="ref reveal" data-cat="neubau ausweis">
+        <button class="media" type="button" data-imgs="assets/projekte/neubau-8we.webp|Baustelle Wohngebäude mit 8 Wohneinheiten" aria-label="Bilder ansehen: Neubau Wohngebäude"><img src="assets/projekte/neubau-8we.webp" alt="Baustelle Wohngebäude mit 8 Wohneinheiten" loading="lazy"><span class="kind">Neubau</span></button>
+        <div class="body"><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Wohngebäude</span><h3>Neubau Wohngebäude</h3><p>Neubau eines Wohngebäudes mit 8 Wohneinheiten.</p><div class="svc"><span>GEG-Nachweis</span><span>Energieausweis bedarfsbasiert</span></div></div>
+      </article>
+      <article class="ref reveal d1" data-cat="ausweis">
+        <button class="media" type="button" data-imgs="assets/projekte/klosterplatz.webp|Mehrfamilienhaus" aria-label="Bilder ansehen: Energieausweis, verbrauchsorientiert"><img src="assets/projekte/klosterplatz.webp" alt="Mehrfamilienhaus" loading="lazy"><span class="kind">Energieausweis</span></button>
+        <div class="body"><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Mehrfamilienhaus</span><h3>Energieausweis, verbrauchsorientiert</h3><p>Erstellung eines Energieausweises für ein Mehrfamilienhaus.</p><div class="svc"><span>Verbrauchsausweis</span></div></div>
+      </article>
+      <article class="ref wide reveal d2" data-cat="ausweis">
+        <button class="media" type="button" data-imgs="assets/projekte/grossenbrode-1.webp|Mehrzweckgebäude in Großenbrode;assets/projekte/grossenbrode-2.webp|Supermarkt in Großenbrode" aria-label="Bilder ansehen: Energieausweis, bedarfsorientiert"><img src="assets/projekte/grossenbrode-1.webp" alt="Mehrzweckgebäude in Großenbrode" loading="lazy"><span class="kind">Energieausweis</span><span class="count">1 / 2</span></button>
+        <div class="body"><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Großenbrode</span><h3>Energieausweis, bedarfsorientiert</h3><p>Mehrzweckgebäude und Supermarkt in Großenbrode.</p><div class="svc"><span>Mehrere Energieausweise für Nichtwohngebäude</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
-<section class="about" id="qualifikation">
+<section class="about" id="team">
   <div class="wrap about-grid">
     <div class="portrait reveal">
       <div class="blob" aria-hidden="true"></div>
@@ -461,7 +579,7 @@ dialog .close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40
       </a>
     </div>
     <div>
-      <span class="eyebrow reveal">Expertise &amp; Qualifikation</span>
+      <span class="eyebrow reveal">Team &amp; Qualifikation</span>
       <h2 class="reveal d1" style="margin-top:18px">Andreas Pospiech</h2>
       <p class="role reveal d1">Energieeffizienz-Experte für Wohngebäude</p>
       <ul class="quals">
@@ -478,6 +596,25 @@ dialog .close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40
           <li>Studium der Umweltschutztechnik an der Universität Stuttgart</li>
         </ul>
       </details>
+      <a class="mail-link reveal" href="mailto:andreas.pospiech@greenflags.de?subject=Kontakt">andreas.pospiech@greenflags.de <span class="arr">→</span></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="member">
+      <div>
+        <span class="eyebrow reveal">Team</span>
+        <h2 class="reveal d1" style="margin-top:18px">Lutz Collum</h2>
+        <p class="role reveal d1">Energieeffizienz-Experte für Wohngebäude</p>
+        <div class="focus-tags reveal d2"><span>Bauphysik</span><span>Heizlastberechnungen</span></div>
+        <ul class="quals">
+          <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Energieeffizienz-Experte</b> für Wohngebäude</span></li>
+          <li class="reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Studium des Fachbereichs <b>Bauphysik</b> an der Hochschule für Technik Stuttgart</span></li>
+        </ul>
+      </div>
+      <div class="portrait reveal">
+        <div class="blob" aria-hidden="true"></div>
+        <img src="assets/portrait-collum.webp" alt="Porträt von Lutz Collum" width="523" height="523" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
@@ -501,11 +638,12 @@ dialog .close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40
       <h3>Anfrage senden</h3>
       <p class="hint">Ein paar Eckdaten genügen – wir melden uns bei Ihnen.</p>
       <div class="chips" role="group" aria-label="Worum geht es?">
-        <label><input type="checkbox" name="thema" value="Sanierungsfahrplan (iSFP)" checked><span>Sanierungsfahrplan</span></label>
-        <label><input type="checkbox" name="thema" value="Fördermittel KfW/BAFA"><span>Fördermittel</span></label>
+        <label><input type="checkbox" name="thema" value="iSFP / Energieberatung" checked><span>iSFP / Energieberatung</span></label>
+        <label><input type="checkbox" name="thema" value="Fördermittelbeschaffung"><span>Fördermittel</span></label>
         <label><input type="checkbox" name="thema" value="Energieausweis"><span>Energieausweis</span></label>
+        <label><input type="checkbox" name="thema" value="Nachweis EWärmeG"><span>EWärmeG</span></label>
         <label><input type="checkbox" name="thema" value="Heizlastberechnung"><span>Heizlast</span></label>
-        <label><input type="checkbox" name="thema" value="EWärmeG-Nachweis"><span>EWärmeG</span></label>
+        <label><input type="checkbox" name="thema" value="CO2-Zertifikat"><span>CO₂-Zertifikat</span></label>
       </div>
       <div class="row">
         <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" required autocomplete="name"></div>
@@ -516,7 +654,11 @@ dialog .close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40
         <div class="field"><label for="f-typ">Gebäudeart</label>
           <select id="f-typ" name="typ"><option>Einfamilienhaus</option><option>Mehrfamilienhaus</option><option>Denkmal / erhaltenswerte Bausubstanz</option><option>Nichtwohngebäude</option><option>Sonstiges</option></select></div>
       </div>
-      <div class="field"><label for="f-msg">Ihr Anliegen</label><textarea id="f-msg" name="msg" placeholder="Baujahr, geplante Maßnahmen, Fragen …"></textarea></div>
+      <div class="row">
+        <div class="field"><label for="f-bj">Baujahr</label><input id="f-bj" name="baujahr" inputmode="numeric" placeholder="z. B. 1962"></div>
+        <div class="field"><label for="f-gs">Anzahl Geschosse</label><input id="f-gs" name="geschosse" inputmode="numeric" placeholder="z. B. 3"></div>
+      </div>
+      <div class="field"><label for="f-msg">Ihr Anliegen</label><textarea id="f-msg" name="msg" placeholder="Geplante Maßnahmen, Fragen …"></textarea></div>
       <button class="btn" type="submit">Anfrage per E-Mail senden <span class="arr">→</span></button>
       <p class="fine">Öffnet Ihr E-Mail-Programm mit vorausgefüllter Nachricht an info@greenflags.de.</p>
     </form>
@@ -532,7 +674,7 @@ dialog .close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40
         <p>Energieberatung · Fördermittelbeschaffung<br><span class="serif">…grüner wird's nicht!</span></p>
       </div>
       <div class="foot-cols">
-        <div><h4>Seite</h4><a href="#leistungen">Leistungen</a><a href="#foerderung">Förderung</a><a href="#qualifikation">Qualifikation</a><a href="#anfrage">Anfrage</a></div>
+        <div><h4>Seite</h4><a href="#leistungen">Leistungen</a><a href="#foerderung">Förderung</a><a href="#referenzen">Referenzen</a><a href="#team">Team</a><a href="#anfrage">Anfrage</a></div>
         <div><h4>Kontakt</h4><a href="tel:+4971150097443">+49 711 50097443</a><a href="tel:+4915227435792">+49 152 27435792</a><a href="mailto:info@greenflags.de">info@greenflags.de</a></div>
         <div><h4>Adresse</h4><a href="https://maps.google.com/?q=Gutenbergstra%C3%9Fe+53b,+70176+Stuttgart" target="_blank" rel="noopener">Gutenbergstraße 53b<br>70176 Stuttgart</a></div>
       </div>
@@ -544,6 +686,13 @@ dialog .close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40
     </div>
   </div>
 </footer>
+
+<dialog class="lb" id="lb" aria-label="Projektbilder">
+  <button class="x" id="lb-x" aria-label="Schließen">✕</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="nav-btn prev" id="lb-prev" aria-label="Vorheriges Bild">‹</button>
+  <button class="nav-btn next" id="lb-next" aria-label="Nächstes Bild">›</button>
+</dialog>
 
 <dialog id="imp" aria-labelledby="imp-title">
   <button class="close" id="close-imp" aria-label="Schließen">✕</button>
@@ -609,6 +758,49 @@ dialog .close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40
   document.getElementById('close-imp').onclick = () => dlg.close();
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
+  // Referenzen: Filter
+  const fbtns = document.querySelectorAll('.filters button');
+  fbtns.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    fbtns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.ref').forEach(r => r.classList.toggle('hide', f !== 'all' && !r.dataset.cat.split(' ').includes(f)));
+  }));
+
+  // Referenzen: Lightbox
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  let set = [], idx = 0, title = '';
+  const show = () => {
+    const [src, alt] = set[idx].split('|');
+    lbImg.src = src; lbImg.alt = alt;
+    lbCap.innerHTML = '';
+    lbCap.append(title, Object.assign(document.createElement('small'), {textContent: set.length > 1 ? `${alt} · ${idx + 1} / ${set.length}` : alt}));
+    document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = set.length < 2;
+  };
+  document.querySelectorAll('.ref .media').forEach(m => m.addEventListener('click', () => {
+    set = m.dataset.imgs.split(';'); idx = 0; title = m.closest('.ref').querySelector('h3').textContent;
+    show(); lb.showModal();
+  }));
+  const step = d => { idx = (idx + d + set.length) % set.length; show(); };
+  document.getElementById('lb-prev').onclick = () => step(-1);
+  document.getElementById('lb-next').onclick = () => step(1);
+  document.getElementById('lb-x').onclick = () => lb.close();
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+
+  // Mehrbild-Karten: sanft durchblenden
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.ref .media').forEach(m => {
+      const imgs = m.dataset.imgs.split(';'); if (imgs.length < 2) return;
+      const img = m.querySelector('img'), cnt = m.querySelector('.count'); let i = 0;
+      imgs.forEach(x => { const p = new Image(); p.src = x.split('|')[0]; });
+      setInterval(() => {
+        if (m.matches(':hover')) return;
+        i = (i + 1) % imgs.length; img.style.opacity = 0;
+        setTimeout(() => { const [s2, a2] = imgs[i].split('|'); img.src = s2; img.alt = a2; img.style.opacity = 1; cnt.textContent = `${i + 1} / ${imgs.length}`; }, 400);
+      }, 3800 + Math.random() * 1200);
+    });
+  }
+
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // Form -> mailto
@@ -623,7 +815,7 @@ dialog .close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40
     });
     if (!ok) return;
     const themen = [...form.querySelectorAll('input[name=thema]:checked')].map(i => i.value).join(', ') || '–';
-    const body = `Name: ${f.name.value}\nTelefon: ${f.tel.value || '–'}\nE-Mail: ${f.mail.value}\nGebäudeart: ${f.typ.value}\nThemen: ${themen}\n\n${f.msg.value}`;
+    const body = `Name: ${f.name.value}\nTelefon: ${f.tel.value || '–'}\nE-Mail: ${f.mail.value}\nGebäudeart: ${f.typ.value}\nBaujahr: ${f.baujahr.value || '–'}\nGeschosse: ${f.geschosse.value || '–'}\nThemen: ${themen}\n\n${f.msg.value}`;
     location.href = 'mailto:info@greenflags.de?subject=' + encodeURIComponent('Unverbindliche Anfrage – ' + themen) + '&body=' + encodeURIComponent(body);
   });
 })();
